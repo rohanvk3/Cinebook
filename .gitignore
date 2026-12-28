@@ -1,0 +1,26 @@
+# Local settings and credentials
+.env*
+*.env
+*.local
+*.eml
+integrations.properties
+.cinebook/
+
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/.next/
+frontend/.next-*/
+frontend/out/
+.free-runtime/
+release/
+
+# Editor and local tooling
+.idea/
+.vscode/
+*.iml
+*.log
+.attach_pid*
+.venv/
+__pycache__/
+reports/

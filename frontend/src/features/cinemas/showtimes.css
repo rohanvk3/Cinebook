@@ -1,0 +1,64 @@
+.filmhead {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+.filmhead > .poster {
+  width: 205px;
+  flex-shrink: 0;
+}
+.filmhead h1 {
+  margin: 12px 0;
+}
+#shows {
+  scroll-margin-top: 25px;
+}
+.days {
+  overflow: auto;
+  padding-bottom: 3px;
+}
+.days button {
+  min-width: 65px;
+  display: block;
+  text-align: center;
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.days strong {
+  display: block;
+  font-size: 20px;
+}
+.days .selected {
+  color: white;
+  background: var(--red);
+  border-color: var(--red);
+}
+.showrow {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 24px;
+  margin-bottom: 13px;
+  align-items: center;
+}
+.times a {
+  display: grid;
+  text-align: center;
+  border: 1px solid #85d2b1;
+  background: #f7fffb;
+  border-radius: 10px;
+  padding: 9px 18px;
+  color: #08754c;
+  min-width: 116px;
+}
+.times small {
+  font-size: 11px;
+}
+.times a.low {
+  color: #a45200;
+  border-color: #dda261;
+  background: #fffaf5;
+}
+.times a:hover {
+  box-shadow: 0 0 0 1px currentColor;
+}

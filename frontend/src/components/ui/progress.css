@@ -1,0 +1,91 @@
+.pending,
+.pageLoading,
+.reel,
+.activity {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.loadingRing {
+  display: inline-block;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: cineSpin 0.76s linear infinite;
+}
+.pageLoading {
+  flex-direction: column;
+  width: 100%;
+  min-height: 190px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+  gap: 14px;
+}
+.reel {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  color: var(--red);
+}
+.reel .loadingRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-width: 3px;
+}
+button[aria-busy="true"] {
+  opacity: 1;
+  cursor: progress;
+}
+.activity {
+  position: fixed;
+  z-index: 100;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1c1d29;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 11px 19px;
+  border-radius: 32px;
+  pointer-events: none;
+  box-shadow: 0 4px 24px #17182028;
+  animation: cineAppear 0.14s 0.16s both;
+  white-space: nowrap;
+}
+dialog .activity {
+  top: auto;
+  bottom: 24px;
+}
+@keyframes cineAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cineSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loadingRing,
+  .activity {
+    animation: none;
+  }
+}
+@media print {
+  .activity,
+  .pageLoading {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=CineBook Next.js web server
+Wants=cinebook-api.service
+After=cinebook-api.service
+
+[Service]
+User=cinebook
+Group=cinebook
+WorkingDirectory=/opt/cinebook/current/web
+Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=3000 NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/env node server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

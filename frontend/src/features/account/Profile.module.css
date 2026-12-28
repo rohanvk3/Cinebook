@@ -1,0 +1,247 @@
+@media screen {
+  .profilePage h2 svg {
+    color: var(--sky);
+  }
+}
+.profilePage {
+  max-width: 1050px;
+  margin: auto;
+}
+.profilePage a:global(.link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.profileCover {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  border: 1px solid #ffffff20;
+  padding: 38px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at right top, #6067c680, transparent 63%),
+    linear-gradient(112deg, #23174b, #50349b 64%, #302361);
+}
+.profileStamp {
+  position: absolute;
+  color: #fff1;
+  width: 335px;
+  height: 335px;
+  right: 7%;
+  top: -78px;
+  transform: rotate(-26deg);
+  z-index: -1;
+}
+.profileInitials {
+  width: 86px;
+  height: 86px;
+  background: linear-gradient(140deg, #f3ebff, #b7a1ff);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #372065;
+  font-size: 29px;
+  font-weight: 850;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 5px #ffffff18;
+}
+.profileIdentity {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.profileIdentity h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 4px 0;
+}
+.profileIdentity small,
+.nextFilm small {
+  font-size: 10.5px;
+  font-weight: 820;
+  letter-spacing: 1.9px;
+  color: #dfd5ff;
+}
+.profileIdentity div {
+  color: #eeeaff;
+}
+.profileIdentity :global(.row) {
+  gap: 6px;
+  color: #a4ffdb;
+  font-size: 12px;
+  margin-top: 7px;
+}
+.profileCover button {
+  margin-left: auto;
+  flex: none;
+}
+.profileColumns {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+  gap: 20px;
+  margin-top: 20px;
+}
+.profileStack {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.profilePage h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.profilePage h2 svg,
+.profileItem svg {
+  width: 20px;
+  height: 20px;
+}
+.profilePage :global(.between) > a,
+.profileEmpty a {
+  font-size: 13px;
+}
+.profilePage :global(.between),
+.profileEmpty {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.profilePage :global(.panel) {
+  border-radius: 20px;
+}
+.profileEdit {
+  margin: 16px 0 0;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+.profileEdit :global(.primary) {
+  min-height: 46px;
+}
+.profileEmpty,
+.nextFilm {
+  margin-top: 19px;
+}
+.profileEmpty {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nextFilm {
+  gap: 18px;
+}
+.nextFilm small {
+  color: var(--accent);
+}
+.nextFilm h3 {
+  margin: 5px 0;
+}
+.profilePosters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.profilePosters b {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profileItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: flex-start;
+  border-top: 1px solid var(--stroke);
+  padding: 17px 0;
+  font-weight: 700;
+}
+.profileItem:first-of-type {
+  margin-top: 18px;
+}
+.profileItem:last-child {
+  padding-bottom: 0;
+}
+.profileItem small {
+  display: block;
+  margin-top: 3px;
+}
+.profileItem svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+.profileItem span + svg:last-child {
+  margin-left: auto;
+}
+button.profileItem span:global(.ml-auto) + svg:last-child {
+  margin-left: 0;
+}
+.profileItem svg:first-child {
+  color: var(--accent);
+}
+@media (max-width: 800px) {
+  .profileColumns {
+    grid-template-columns: 1fr;
+  }
+  .profileColumns,
+  .profileStack {
+    gap: 14px;
+  }
+  .profileCover {
+    padding: 24px;
+    gap: 17px;
+  }
+}
+@media (max-width: 580px) {
+  .profilePage :global(.panel) {
+    padding: 18px;
+  }
+  .profileCover {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    padding: 22px 18px;
+    gap: 16px;
+  }
+  .profileCover .profileInitials {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+  .profileCover button {
+    grid-column: 1/-1;
+    width: 100%;
+    min-height: 38px;
+  }
+  .profileStamp {
+    right: -100px;
+  }
+  .profilePage h2 {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .profilePosters {
+    display: flex;
+    overflow: auto;
+    scrollbar-width: none;
+    gap: 10px;
+  }
+  .profilePosters a {
+    flex: 0 0 30%;
+    min-width: 0;
+  }
+  .profileEdit {
+    grid-template-columns: 1fr;
+  }
+  .profilePage :global(.between) > a {
+    font-size: 12px;
+  }
+}

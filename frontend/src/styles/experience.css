@@ -1,0 +1,158 @@
+.mapLink {
+  font-size: 12px;
+  margin: 8px 0 4px;
+  width: fit-content;
+}
+.picker {
+  gap: 9px;
+  margin-bottom: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.picker select {
+  width: auto;
+  font-size: 13px;
+  padding: 9px 11px;
+  min-height: 40px;
+}
+.picker .btn {
+  background: var(--wash);
+  color: #5631b5;
+  border-color: #d6c9ff;
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+.picker .btn:hover:not(:disabled) {
+  background: #e5dcff;
+}
+.planScroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.plan.enlarged {
+  min-width: 815px;
+  padding-bottom: 8px;
+}
+.plan.enlarged .seatrow .seat {
+  width: min(48px, calc(80% / var(--positions) - 1%));
+  font-size: 13px;
+}
+.plan .seatrow .seat {
+  margin-right: 0;
+  position: relative;
+  transition:
+    background 0.14s,
+    transform 0.18s;
+}
+.plan .seatrow .seat.aisle {
+  margin-right: 4.5%;
+}
+.plan .seatrow .seat.available:hover {
+  transform: translateY(-3px);
+}
+.plan .seatrow .seat.selected {
+  box-shadow: 0 3px 8px #118f6545;
+}
+.plan .seatrow .seat.selected:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  height: 2px;
+  background: #ffffff88;
+  width: 45%;
+  border-radius: 10px;
+}
+.plan .screen {
+  margin-top: 24px;
+  border-top: 4px solid #6697c9;
+  background: linear-gradient(#eaf5ff, transparent);
+  color: #4876a6;
+}
+.plan .tier h4 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+  font-weight: 750;
+}
+.plan .tier h4:before,
+.plan .tier h4:after {
+  content: "";
+  height: 1px;
+  background: #e7e8ec;
+  flex: 1;
+}
+.Recliner .seatrow .seat {
+  border-radius: 10px 10px 6px 6px;
+  border-bottom-width: 5px;
+}
+.selectionStrip {
+  background: #eaf9f3;
+  color: #106e50;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+@media (max-width: 680px) {
+  .picker {
+    gap: 6px;
+  }
+  .picker > svg {
+    display: none;
+  }
+  .picker select,
+  .picker .btn {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .picker select {
+    flex: 1 0 36%;
+  }
+  .picker select + select {
+    flex-basis: 58%;
+  }
+  .picker .btn {
+    flex: 1 0 65%;
+  }
+  .plan .seatrow .seat {
+    min-height: 25px;
+  }
+}
+.salesPlot {
+  height: 202px;
+  margin: 27px 0 39px;
+  display: flex;
+  gap: 1%;
+  position: relative;
+  border-bottom: 1px solid var(--stroke);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 49px,
+    #eeeef4 49px,
+    #eeeef4 50px
+  );
+}
+.salesPlot button {
+  position: relative;
+  flex: 1;
+  align-items: end;
+  height: 100%;
+}
+.salesPlot span {
+  background: #b29aff;
+  width: 100%;
+  max-width: 52px;
+  border-radius: 6px 6px 0 0;
+}
+.salesPlot button:hover span,
+.salesPlot button[aria-pressed="true"] span {
+  background: var(--red);
+}
+.salesPlot small {
+  position: absolute;
+  top: calc(100% + 6px);
+  font-size: 11px;
+}

@@ -1,0 +1,22 @@
+# One public service. A separate Neon Free project supplies PostgreSQL.
+services:
+  - type: web
+    name: cinebook
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: bash deploy/free/build.sh
+    startCommand: node deploy/free/start.mjs
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: CINEBOOK_SIGNING_KEY
+        generateValue: true
+      - key: CINEBOOK_SAMPLE_CATALOGUE
+        value: "true"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"

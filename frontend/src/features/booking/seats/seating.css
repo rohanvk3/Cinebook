@@ -1,0 +1,155 @@
+.screenDetails {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.auditorium .plan {
+  min-width: calc(30px + var(--columns) * 28px);
+  --seat-size: min(40px, calc(80% / var(--columns) - 1%));
+}
+.auditorium .plan.enlarged {
+  min-width: max(650px, calc(var(--columns) * 76px));
+  --seat-size: 49px;
+}
+.auditorium .plan .seatrow .seat {
+  width: var(--seat-size);
+  height: auto;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 27% 27% 16% 16%;
+  font-weight: 750;
+}
+.auditorium .plan .seatrow b {
+  color: var(--muted);
+  text-align: center;
+  min-width: 14px;
+}
+.auditorium .plan .seatrow::after {
+  content: "";
+  width: 4%;
+  min-width: 14px;
+}
+.auditorium .plan .Recliner .seatrow .seat {
+  border-radius: 38% 38% 22% 22%;
+  border-bottom-width: 5px;
+}
+.auditorium .plan .seatrow .seat.aisle {
+  margin-right: 3.6%;
+}
+.auditorium .plan .tier h4 {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--muted);
+}
+.auditorium .plan .screen {
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 12px 0;
+  margin: 20px auto;
+  border-top-color: #a088fc;
+  background: linear-gradient(#9163ff2b, transparent);
+  color: var(--accent);
+}
+.accessInfo,
+.wheelchairNote {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-top: 16px;
+  font-size: 12px;
+}
+.accessInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.accessInfo .row {
+  gap: 6px;
+}
+.accessInfo span + span {
+  margin-left: 10px;
+}
+.accessInfo svg,
+.wheelchairFilter svg {
+  color: var(--accent);
+}
+.accessInfo button {
+  font-weight: 800;
+  font-size: 12px;
+}
+.seatTools {
+  margin: 18px 0 8px;
+}
+.seatTools .btn,
+.toolbar .wheelchairFilter {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.screenEditor .seatTools .btn[aria-pressed="true"],
+#shows .toolbar .wheelchairFilter[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.screenEditor .editorrow .seat {
+  justify-content: center;
+}
+.screenEditor .editorrow .seat.available:is(.kind-W, .kind-C),
+.auditorium .plan .seat.available:is(.kind-W, .kind-C) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.screenEditor .editorrow .seat.kind-W,
+.auditorium .plan .seatrow .seat.kind-W {
+  border-style: dashed;
+  border-width: 1.5px;
+}
+.auditorium .plan .seatrow .seat.selected,
+.auditorium .legend .seat.selected {
+  color: white;
+  background: #6840d6;
+  border-color: #a68fff;
+  box-shadow: 0 2px 8px #633ce640;
+}
+.auditorium .plan .seatrow .seat.selected:after {
+  content: none;
+}
+.auditorium .plan .seatrow .seat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  .auditorium .plan:not(.enlarged) {
+    min-width: calc(18px + var(--columns) * 22px);
+  }
+  .auditorium .plan .seatrow {
+    gap: 0.8%;
+  }
+  .auditorium .plan .seatrow .seat svg {
+    max-width: 82%;
+  }
+  .accessInfo {
+    justify-content: center;
+    padding: 11px 6px;
+  }
+  .accessInfo .row {
+    justify-content: center;
+  }
+  .auditorium .legend {
+    flex-wrap: wrap;
+  }
+  .screenDetails {
+    font-size: 12px;
+  }
+  .screenEditor .between {
+    flex-wrap: wrap;
+  }
+  .seatTools .btn {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

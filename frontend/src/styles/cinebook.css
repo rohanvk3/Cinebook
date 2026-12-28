@@ -1,0 +1,292 @@
+@media screen {
+  :root {
+    --violet: #6840d6;
+    --accent: #6540c7;
+    --accent-soft: #f0eaff;
+    --sky: #3069af;
+  }
+  :root[data-theme="dark"] {
+    --accent: #c3aeff;
+    --accent-soft: #31284e;
+    --sky: #96ceff;
+  }
+  [data-theme="dark"] body {
+    background:
+      radial-gradient(ellipse 78% 490px at 40% -85px, #38235e, transparent 90%),
+      #101015;
+  }
+  header.nightNav,
+  [data-theme="dark"] header:not(.nightNav) {
+    background: linear-gradient(105deg, #191623 0%, #271b41 42%, #121725 89%);
+    border-bottom: 1px solid #ffffff0e;
+  }
+  nav .brand i,
+  [data-theme="dark"] nav .brand i {
+    background: linear-gradient(130deg, #ac8bff, #673be0);
+    box-shadow: 0 4px 22px #8455f344;
+  }
+  nav .brand {
+    font-weight: 880;
+    letter-spacing: -1.35px;
+  }
+  nav .searchbtn,
+  .nightNav .searchbtn,
+  [data-theme="dark"] nav .searchbtn {
+    border: 1px solid #8c83ac35;
+    border-radius: 14px;
+  }
+  .nightNav nav .searchbtn,
+  [data-theme="dark"] nav .searchbtn {
+    background: #ffffff0c;
+    color: #d2cede;
+  }
+  nav .avatar {
+    background: linear-gradient(135deg, #e1d4ff, #aa90ff);
+    color: #261450;
+  }
+  nav .location svg:first-child {
+    color: var(--accent);
+  }
+  .nightNav nav .location svg:first-child {
+    color: #c9afff;
+  }
+  nav .links a.active:after {
+    display: none;
+  }
+  nav .links a {
+    gap: 6px;
+  }
+  nav .links svg {
+    display: block;
+  }
+  nav .links a:nth-child(1) svg {
+    color: var(--sky);
+  }
+  nav .links a:nth-child(2) svg {
+    color: #cf9640;
+  }
+  nav .links a:nth-child(3) svg {
+    color: #ec7895;
+  }
+  nav .links a:nth-child(4) svg {
+    color: #a98dec;
+  }
+  .nightNav nav .links a.active,
+  [data-theme="dark"] nav .links a.active {
+    background: #5031a1;
+    color: white;
+  }
+  nav .links a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  nav .links a.active svg {
+    color: inherit;
+  }
+  @media (min-width: 941px) {
+    nav .links {
+      gap: 2px;
+      margin: 0;
+    }
+    nav .links a {
+      padding: 0 12px;
+      height: 39px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+    nav.row {
+      gap: clamp(10px, 1.3vw, 22px);
+    }
+    .nightNav .links a:nth-child(1):not(.active) svg {
+      color: #96ceff;
+    }
+  }
+  @media (min-width: 941px) and (max-width: 1200px) {
+    nav .links a {
+      padding-inline: 9px;
+    }
+    nav .links svg {
+      display: none;
+    }
+    nav .searchbtn {
+      flex: 0;
+      padding: 10px;
+    }
+    nav .searchbtn span {
+      display: none;
+    }
+  }
+  @media (max-width: 940px) {
+    nav .links {
+      padding: 7px 7px calc(7px + env(safe-area-inset-bottom));
+      height: calc(72px + env(safe-area-inset-bottom));
+      gap: 3px;
+    }
+    nav .links a {
+      border-radius: 15px;
+      font-weight: 700;
+    }
+    nav .links a svg {
+      height: 21px;
+      width: 21px;
+    }
+    nav .links a.active {
+      background: var(--accent-soft);
+    }
+    [data-theme="dark"] nav .links {
+      background: #17151ff7;
+      backdrop-filter: blur(20px);
+    }
+    [data-theme="light"] nav .links a.active {
+      background: #eee8ff;
+      color: #5530af;
+    }
+  }
+  @media (max-width: 680px) {
+    nav.row {
+      height: auto;
+      padding-block: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 10px 12px;
+    }
+    nav .searchbtn {
+      grid-row: 2;
+      grid-column: 1/-1;
+      width: 100%;
+      max-width: none;
+      padding: 11px 14px;
+    }
+    nav .searchbtn span {
+      display: inline;
+    }
+    nav .location {
+      max-width: 110px;
+    }
+    nav .location svg:first-child {
+      display: block;
+    }
+    nav .brand {
+      justify-self: start;
+    }
+    nav .mode,
+    nav .avatar {
+      height: 32px;
+      width: 32px;
+    }
+    nav .signin {
+      white-space: nowrap;
+    }
+    footer .between {
+      gap: 14px;
+    }
+    footer .staffLinks {
+      gap: 18px;
+    }
+  }
+  @media (max-width: 389px) {
+    nav.row {
+      column-gap: 7px;
+    }
+    nav .location svg:first-child {
+      display: none;
+    }
+    nav .location {
+      max-width: 82px;
+    }
+    nav .brand i {
+      display: none;
+    }
+  }
+  .brand:hover,
+  .btn:hover {
+    text-decoration: none;
+  }
+  .marquee.feature {
+    background-color: #110e20;
+  }
+  .marquee.feature:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(100deg, #160f2aee 0%, #24164783 27%, transparent 66%),
+      linear-gradient(0deg, #101015c7, transparent 30%);
+  }
+  .marquee .stage {
+    z-index: 1;
+  }
+  .marquee .kicker {
+    letter-spacing: 1.65px;
+    color: #b6daff;
+  }
+  .marquee .kicker svg {
+    color: #94caff;
+  }
+  .marquee .primary,
+  [data-theme="dark"] .marquee .stage .primary,
+  [data-theme="dark"] nav .primary.signin,
+  .nightNav nav .signin {
+    background: #f6f4ff;
+    color: #191429;
+    border: 0;
+  }
+  [data-theme="dark"] .marquee .stage .primary:hover:not(:disabled),
+  .marquee .primary:hover:not(:disabled),
+  [data-theme="dark"] nav .signin:hover:not(:disabled),
+  .nightNav nav .signin:hover:not(:disabled) {
+    color: #251551;
+    background: #e3dbff;
+  }
+  [data-theme="dark"] .jump {
+    background: linear-gradient(120deg, #272337, #191923 74%);
+    border-color: #a394d038;
+  }
+  [data-theme="dark"] .jump label svg {
+    color: var(--sky);
+  }
+  [data-theme="dark"] .jump label:first-child svg {
+    color: #bba6ff;
+  }
+  [data-theme="dark"] .jump label:last-of-type svg {
+    color: #f6c473;
+  }
+  [data-theme="dark"] .filters button.selected,
+  [data-theme="dark"] .shelf .filters button.selected {
+    color: #e3d9ff;
+    background: #3a2a63;
+    border-color: #765ab6;
+  }
+  [data-theme="dark"] .shelf .ribbon {
+    background: linear-gradient(transparent, #0c0b12f2);
+  }
+  .loginMark {
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 15px;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 20px;
+  }
+  .loginMark + h2 {
+    margin-bottom: 8px;
+  }
+  [data-theme="dark"] dialog {
+    background:
+      radial-gradient(ellipse at top left, #322551, transparent 68%), #191821;
+    border: 1px solid #393344;
+  }
+  .ownerPortal summary {
+    cursor: pointer;
+    font-weight: 750;
+    color: var(--accent);
+    padding-block: 12px;
+  }
+  .staffLinks {
+    gap: 22px;
+    font-weight: 700;
+  }
+}

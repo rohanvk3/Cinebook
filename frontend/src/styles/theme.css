@@ -1,0 +1,190 @@
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f6f5fb;
+    --muted: #b4b4c5;
+    --stroke: #34313e;
+    --red: #b9a4ff;
+    --wash: #30264c;
+    --card: #1b1922;
+    --field: #121117;
+  }
+  [data-theme="dark"] body {
+    background: #101015;
+  }
+  [data-theme="dark"]
+    :is(
+      .panel,
+      .ownerPortal,
+      dialog,
+      .jump,
+      .chip,
+      header:not(.nightNav),
+      .btn:not(.glass),
+      .round,
+      .save:not(.on),
+      .filters button,
+      .days button,
+      .citygrid button,
+      footer
+    ) {
+    background-color: var(--card);
+    color: var(--ink);
+    border-color: var(--stroke);
+  }
+  [data-theme="dark"]
+    :is(input, select, textarea, .ticketMail, .bar, .searchbtn) {
+    background-color: var(--field);
+    border-color: #3a3c4b;
+    color: var(--ink);
+  }
+  [data-theme="dark"] .jump select {
+    background-color: transparent;
+    border: none;
+  }
+  [data-theme="dark"] .jump {
+    border-color: #ffffff24;
+    box-shadow: 0 14px 30px #0003;
+  }
+  [data-theme="dark"]
+    :is(.primary, .brand i, .days .selected, .save.on, .card .save:hover) {
+    color: #fff;
+    background-color: #6941da;
+    border-color: #6941da;
+  }
+  [data-theme="dark"] :is(.primary:hover:not(:disabled), .brand i:hover) {
+    background-color: #5632bd;
+  }
+  [data-theme="dark"] :is(.link:hover, .links a:hover, .back:hover) {
+    color: #d8c9ff;
+  }
+  [data-theme="dark"] :is(.links a:not(.active), .back, footer) {
+    color: var(--muted);
+  }
+  [data-theme="dark"] .links a.active {
+    color: var(--ink);
+  }
+  [data-theme="dark"]
+    :is(
+      .citygrid button.selected,
+      .savedVenue .round[aria-pressed="true"],
+      .picker .btn,
+      .timer,
+      .chip,
+      .mailState.failed
+    ) {
+    color: #c3adff;
+    background: #30234e;
+    border-color: #584481;
+  }
+  [data-theme="dark"]
+    :is(.filters button.selected, .shelf .filters button.selected) {
+    background: #f2f1f8;
+    color: #12131d;
+    border-color: #f2f1f8;
+  }
+  [data-theme="dark"]
+    :is(
+      .btn:not(.glass):hover,
+      .round:hover,
+      .days button:not(.selected):hover,
+      .filters button:not(.selected):hover,
+      .citygrid button:hover
+    ) {
+    background-color: #343442;
+    color: #fff;
+    border-color: #616176;
+  }
+  [data-theme="dark"] .card .save:not(.on) {
+    background: #080911ab;
+    color: #fff;
+    border-color: #fff4;
+  }
+  [data-theme="dark"] :is(.seat.available, .times a, .selectionStrip, .offer) {
+    background-color: #122c29;
+    color: #6be4bb;
+    border-color: #287d66;
+  }
+  [data-theme="dark"] .seat.available:hover {
+    background: #0d9367;
+    color: white;
+  }
+  [data-theme="dark"] .seat.booked {
+    background: #303141;
+    color: #8d8fa6;
+    border-color: #393b4d;
+  }
+  [data-theme="dark"] :is(.times a.low, .seat.held) {
+    color: #ffca7a;
+    border-color: #926633;
+    background: #3e2d1e;
+  }
+  [data-theme="dark"] .plan .screen {
+    color: #a8d8ff;
+    background: linear-gradient(#274465, transparent);
+  }
+  [data-theme="dark"] .plan .tier h4:before,
+  [data-theme="dark"] .plan .tier h4:after {
+    background: var(--stroke);
+  }
+  [data-theme="dark"] .mailState:not(.failed) {
+    color: #77e1ba;
+  }
+  [data-theme="dark"] .salesPlot {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 49px,
+      var(--stroke) 49px,
+      var(--stroke) 50px
+    );
+  }
+  [data-theme="dark"] .toast {
+    background: #f5f5fa;
+    color: #161621;
+  }
+  [data-theme="dark"] dialog {
+    color-scheme: dark;
+  }
+  [data-theme="dark"] .jump option {
+    background: #181a25;
+    color: white;
+  }
+  [data-theme="dark"] :is(.offer, .ticketMail) p {
+    color: #bbcccf;
+  }
+  [data-theme="dark"] .stub svg {
+    color: black;
+  }
+}
+@media screen and (max-width: 940px) {
+  [data-theme="dark"] .links {
+    background: var(--card);
+  }
+  [data-theme="dark"] .links a.active {
+    color: var(--red);
+  }
+}
+@media screen {
+  [data-theme="dark"] .stub {
+    color: var(--ink);
+  }
+  [data-theme="dark"] .picker .btn:hover:not(:disabled) {
+    color: white;
+    background: #4c3791;
+  }
+  [data-theme="dark"] .coupon button:hover {
+    background: #ffffff23;
+    color: white;
+  }
+  [data-theme="dark"] .seat.selected {
+    color: white;
+    background-color: #078659;
+  }
+  [data-theme="dark"] .offer .link {
+    color: #cdbaff;
+  }
+  [data-theme="dark"] .entry a:hover {
+    color: #cdbaff;
+  }
+}

@@ -1,0 +1,58 @@
+.foodgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 20px 15px;
+}
+.foodgrid article {
+  max-width: 235px;
+}
+.foodgrid article > :global(.between) {
+  margin-top: 7px;
+}
+.counter {
+  border: 1px solid #cfbfff;
+  color: var(--red);
+  border-radius: 9px;
+  background: var(--wash);
+  font-weight: 800;
+  gap: 0;
+}
+.counter button {
+  padding: 8px;
+  gap: 4px;
+  font-size: 13px;
+}
+.tax {
+  font-size: 13px;
+  padding: 13px;
+  background: #f7f7fa;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+.tax summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+.tax :global(.between) {
+  margin-top: 6px;
+}
+.tax hr {
+  margin: 10px 0;
+}
+@media (max-width: 500px) {
+  .foodgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 12px;
+    gap: 15px 9px;
+  }
+  .counter button {
+    padding: 6px;
+  }
+}
+
+@media screen {
+  [data-theme="dark"] .tax {
+    background: #262734;
+    color: var(--ink);
+  }
+}

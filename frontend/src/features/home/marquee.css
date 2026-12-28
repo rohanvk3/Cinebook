@@ -1,0 +1,418 @@
+.nightNav {
+  background: #101015;
+  border-color: #ffffff1c;
+  color: white;
+}
+.nightNav .searchbtn {
+  background: #ffffff0e;
+  border: 1px solid #ffffff1f;
+  color: #c2c2cc;
+}
+.nightNav .location:hover,
+.nightNav .brand:hover,
+.nightNav .links a:hover {
+  color: #c5b3ff;
+}
+@media (min-width: 941px) {
+  .nightNav .links a {
+    color: #c1c1ca;
+  }
+  .nightNav .links a.active {
+    color: white;
+  }
+  .nightNav .links a.active:after {
+    background: #9977ff;
+  }
+}
+.nightNav + main {
+  padding-top: 0;
+}
+body:has(.nightNav) {
+  overflow-x: clip;
+}
+.marquee.feature {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0;
+  border-radius: 0;
+  background-color: #101016;
+  min-height: 0;
+  isolation: isolate;
+}
+.stage {
+  position: relative;
+  padding: 40px 0 44px;
+  min-height: clamp(395px, 31.5vw, 490px);
+  display: flex;
+  align-items: center;
+}
+.marquee .heroCopy {
+  max-width: min(45%, 490px);
+  animation: showFilm 0.3s ease-out;
+}
+@keyframes showFilm {
+  from {
+    opacity: 0.25;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.marquee .kicker {
+  color: #b4cbff;
+  font-size: 11px;
+  letter-spacing: 2.3px;
+}
+.marquee .heroCopy h1 {
+  font-size: clamp(75px, 7.7vw, 116px);
+  line-height: 0.99;
+  margin: 6px 0 16px;
+  overflow-wrap: anywhere;
+}
+.marquee .heroCopy h1.long {
+  font-size: clamp(37px, 4.2vw, 64px);
+}
+.marquee .heroCopy p {
+  margin: 14px 0 25px;
+  font-size: 15px;
+  max-width: 430px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.marquee .actions {
+  gap: 13px;
+}
+.marquee .primary {
+  background: #6a42db;
+  padding-inline: 28px;
+}
+.marquee .primary:hover {
+  background: #5633bf;
+}
+.previews {
+  position: absolute;
+  bottom: 9%;
+  right: 0;
+  gap: 11px;
+}
+.previews .round {
+  width: 34px;
+  height: 34px;
+  background: #12131b88;
+  color: white;
+  border: 1px solid #ffffff55;
+  backdrop-filter: blur(8px);
+}
+.preview {
+  width: 55px;
+  border: 2px solid #ffffff66;
+  border-radius: 9px;
+  opacity: 0.78;
+  background: #11131d;
+  transition: transform 0.15s;
+}
+.preview .poster {
+  border-radius: 7px;
+}
+.preview[aria-pressed="true"],
+.preview:hover {
+  transform: translateY(-5px);
+  border-color: white;
+  opacity: 1;
+  box-shadow: 0 4px 15px #0008;
+}
+.wallImage {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 65%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 55%);
+}
+.wallImage.landscape {
+  mask-image: linear-gradient(90deg, transparent, black 38%);
+}
+.landscape > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 19%;
+}
+/* Keep faces in the crop when the December artwork fills a wide screen. */
+@media (min-width: 721px) {
+  .landscape > img[data-screen="2"] {
+    object-position: center top;
+  }
+  .landscape > img[data-screen="4"] {
+    object-position: center 25%;
+  }
+}
+.wallImage .poster {
+  height: 100%;
+  border-radius: 0;
+}
+.wallImage .poster > div {
+  height: 250%;
+  top: -19%;
+}
+.wallImage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #101016b8, transparent 60%);
+}
+.shelf {
+  margin-top: 34px;
+}
+.shelfTop {
+  gap: 26px;
+  margin-bottom: 19px;
+}
+.shelfTools {
+  margin-left: auto;
+  gap: 22px;
+}
+.shelf .filters {
+  max-width: 44%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 1;
+}
+.shelf .filters button {
+  font-size: 12px;
+  padding: 7px 16px;
+  white-space: nowrap;
+}
+.shelf .filters button.selected {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.paging .round {
+  width: 34px;
+  height: 34px;
+}
+.shelf .filmgrid {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  --gap: 21px;
+  gap: var(--gap);
+  --n: 5;
+}
+.shelf .card {
+  flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+  scroll-snap-align: start;
+}
+.shelf .card a:focus-visible {
+  outline-offset: -3px;
+  display: block;
+  border-radius: 15px;
+}
+.shelf .ribbon {
+  background: linear-gradient(transparent, #0a0b10 92%);
+  padding-top: 40px;
+}
+.coupon {
+  margin-top: 34px;
+  position: relative;
+  background: linear-gradient(105deg, #201b33, #38236a 70%, #5634a5);
+  padding: 23px 34px;
+  gap: 19px;
+  border-radius: 15px;
+  color: white;
+}
+.coupon > svg {
+  color: #c8baff;
+}
+.coupon p {
+  color: #e6ddff;
+  font-size: 13px;
+}
+.coupon button {
+  margin-left: auto;
+  border: 1.5px dashed #cfc1ff;
+  background: #ffffff12;
+  border-radius: 8px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  padding: 10px 20px;
+}
+.coupon button:hover {
+  background: #fff;
+}
+@media (min-width: 941px) {
+  .paging.short {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .shelf .filmgrid {
+    --n: 3;
+    --gap: 16px;
+  }
+  .preview {
+    width: 40px;
+  }
+  .marquee .heroCopy {
+    max-width: 54%;
+  }
+  .shelfTop {
+    gap: 14px;
+  }
+  .shelfTools {
+    gap: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .stage {
+    min-height: 438px;
+    align-items: end;
+    padding: 115px 0 59px;
+  }
+  .marquee .heroCopy {
+    max-width: 100%;
+    width: 100%;
+  }
+  .marquee .heroCopy h1 {
+    font-size: 66px;
+    margin: 3px 0 11px;
+  }
+  .marquee .heroCopy p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 11px 0 16px;
+  }
+  .marquee .heroCopy .primary {
+    padding-inline: 21px;
+  }
+  .marquee .kicker {
+    font-size: 10px;
+  }
+  .wallImage {
+    width: 100%;
+    mask-image: linear-gradient(0deg, transparent 8%, black 94%);
+  }
+  .wallImage.landscape {
+    bottom: 24%;
+    mask-image: linear-gradient(0deg, transparent, black 56%);
+  }
+  .landscape > img {
+    object-position: center 6%;
+  }
+  .wallImage .poster > div {
+    height: 170%;
+    top: -10%;
+  }
+  .previews {
+    bottom: 8px;
+    left: 0;
+    justify-content: center;
+    gap: 3px;
+  }
+  .previews .round {
+    height: 28px;
+    width: 28px;
+    border-color: transparent;
+    background: transparent;
+  }
+  .preview {
+    height: 42px;
+    width: 25px;
+    border: 0;
+    background: transparent;
+  }
+  .preview .poster {
+    height: 4px;
+    border-radius: 4px;
+    background: #ffffff66;
+  }
+  .preview .poster > div {
+    display: none;
+  }
+  .preview[aria-pressed="true"] .poster {
+    background: #aa8aff;
+  }
+  .preview[aria-pressed="true"],
+  .preview:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .shelf {
+    margin-top: 24px;
+  }
+  .shelfTop {
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .shelfTools,
+  .shelfTools a {
+    font-size: 12px;
+  }
+  .shelf .filters {
+    order: 3;
+    width: 100%;
+    max-width: none;
+  }
+  .shelf .filmgrid {
+    --n: 2.28;
+    --gap: 12px;
+  }
+  .paging {
+    display: none;
+  }
+  .shelf .card h3 {
+    font-size: 15px;
+  }
+  .shelf .card p {
+    font-size: 12px;
+  }
+  .shelf .ribbon {
+    padding: 25px 7px 8px;
+    font-size: 10px;
+  }
+  .shelf .score {
+    font-size: 11px;
+  }
+  .shelf .score svg {
+    width: 12px;
+    margin: 0;
+  }
+  .shelf .card .save {
+    width: 29px;
+    height: 29px;
+    top: 7px;
+    right: 7px;
+  }
+  .coupon {
+    padding: 16px;
+    gap: 10px;
+  }
+  .coupon h3 {
+    font-size: 15px;
+  }
+  .coupon p {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .coupon button {
+    font-size: 11px;
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .coupon > svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee .heroCopy {
+    animation: none;
+  }
+}

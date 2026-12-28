@@ -1,0 +1,318 @@
+@media (max-width: 1150px) {
+  nav.row {
+    gap: 17px;
+  }
+  .links {
+    gap: 15px;
+    margin-left: 3px;
+  }
+  .searchbtn {
+    flex: 0;
+    padding: 10px;
+  }
+  .searchbtn span {
+    display: none;
+  }
+  .venues {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filmgrid {
+    gap: 22px 16px;
+  }
+}
+@media (max-width: 940px) {
+  .links {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 18;
+    margin: 0;
+    width: 100%;
+    height: 70px;
+    background: white;
+    border-top: 1px solid var(--stroke);
+    justify-content: space-evenly;
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .links a {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    justify-content: center;
+    flex: 1;
+  }
+  .links svg {
+    display: block;
+  }
+  .links a.active:after {
+    display: none;
+  }
+  .toast {
+    bottom: 84px;
+  }
+  footer {
+    margin-bottom: 70px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    position: static;
+  }
+  .filmgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nowtitle {
+    gap: 16px;
+  }
+  .filters button {
+    padding: 7px 13px;
+  }
+  .showrow {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .alt > .poster {
+    right: 5%;
+    width: 190px;
+  }
+}
+@media (max-width: 680px) {
+  body {
+    font-size: 13px;
+  }
+  .wrap {
+    width: 92%;
+  }
+  nav.row {
+    height: 64px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .brand i {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+  .brand svg {
+    width: 21px;
+  }
+  .location {
+    gap: 3px;
+    font-size: 12px;
+    max-width: 110px;
+    overflow: hidden;
+  }
+  .searchbtn {
+    background: none;
+    padding: 5px;
+  }
+  .signin {
+    font-size: 12px;
+    padding: 8px 12px;
+    min-height: 34px;
+    border-radius: 9px;
+  }
+  .location svg:first-child,
+  .signin svg {
+    display: none;
+  }
+  main.wrap {
+    padding-top: 16px;
+    padding-bottom: 50px;
+  }
+  .feature {
+    padding: 24px 20px 60px;
+    min-height: 340px;
+    border-radius: 16px;
+    align-items: end;
+  }
+  .kicker {
+    font-size: 10px;
+  }
+  .heroCopy {
+    max-width: 100%;
+  }
+  .heroCopy h1 {
+    font-size: 55px;
+    margin: 6px 0 12px;
+  }
+  .heroCopy .mt-6 {
+    margin-top: 15px;
+  }
+  .meta {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .meta > span + span:not(.cert)::before {
+    margin-right: 8px;
+  }
+  .slider {
+    bottom: 12px;
+    right: 16px;
+  }
+  .slider button:not(.dot) {
+    width: 27px;
+    height: 27px;
+  }
+  .alt > .poster {
+    width: 155px;
+    right: 4%;
+    top: -6%;
+    z-index: -1;
+    opacity: 0.65;
+  }
+  .alt .heroCopy {
+    text-shadow: 1px 1px 5px #000;
+  }
+  .nowtitle {
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 26px 0 16px;
+  }
+  .nowtitle .filters {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .sectiontitle {
+    margin: 28px 0 16px;
+  }
+  .venues {
+    grid-template-columns: 1fr;
+  }
+  .filmgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 13px;
+  }
+  .card h3 {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+  .ribbon {
+    font-size: 10px;
+    padding: 24px 9px 7px;
+  }
+  .score {
+    font-size: 12px;
+  }
+  .filmhead {
+    align-items: flex-start;
+    gap: 16px;
+    display: block;
+  }
+  .filmhead > .poster {
+    float: left;
+    width: 29%;
+    margin: 0 16px 10px 0;
+  }
+  .filmhead h1 {
+    font-size: 25px;
+  }
+  .filmhead > div > p.my-4 {
+    clear: both;
+    padding-top: 10px;
+  }
+  .toolbar {
+    gap: 8px;
+  }
+  .toolbar select {
+    flex: 1;
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+  .toolbar input {
+    flex-basis: 100%;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .times {
+    gap: 8px;
+  }
+  .times a {
+    font-size: 12px;
+    padding: 8px 6px;
+    min-width: 92px;
+  }
+  .auditorium {
+    padding: 18px 8px;
+  }
+  .seat {
+    font-size: 10px;
+    border-radius: 5px 5px 3px 3px;
+  }
+  .legend {
+    gap: 11px;
+    font-size: 10px;
+  }
+  .legend .row {
+    gap: 4px;
+  }
+  .legend i {
+    width: 11px;
+  }
+  .booking {
+    gap: 11px;
+  }
+  .booking h3 {
+    font-size: 15px;
+  }
+  .booking p {
+    font-size: 11px;
+  }
+  .booking > svg {
+    display: none;
+  }
+  .stub {
+    gap: 15px;
+  }
+  .stub canvas {
+    max-width: 98px !important;
+  }
+  .dialoginner {
+    padding: 23px;
+  }
+  footer {
+    font-size: 11px;
+  }
+  .avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .entry {
+    gap: 9px;
+  }
+  .entry .mini {
+    display: none;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  header,
+  footer,
+  .back,
+  button,
+  .toast {
+    display: none !important;
+  }
+  .split {
+    display: block;
+  }
+  .panel {
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .summary {
+    position: static;
+  }
+}

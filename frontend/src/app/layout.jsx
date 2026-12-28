@@ -1,0 +1,28 @@
+import "@fontsource-variable/manrope";
+import "@fontsource/barlow-condensed/800.css";
+import "@/styles";
+import AppProvider from "@/providers/AppProvider";
+import AppShell from "@/components/layout/AppShell";
+export const metadata = {
+  title: "CineBook · Movie tickets",
+  description: "Find movies, explore local cinemas and reserve your seats.",
+};
+export default function Layout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.theme=localStorage.getItem('cine-theme')==='light'?'light':'dark'}catch{}",
+          }}
+        />
+      </head>
+      <body>
+        <AppProvider>
+          <AppShell>{children}</AppShell>
+        </AppProvider>
+      </body>
+    </html>
+  );
+}

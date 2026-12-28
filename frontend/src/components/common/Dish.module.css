@@ -1,0 +1,7 @@
+.dish {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background-image: url(/menu.png);
+  background-size: 300% 300%;
+  margin-bottom: 10px;
+}

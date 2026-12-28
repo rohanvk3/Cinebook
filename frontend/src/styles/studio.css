@@ -1,0 +1,548 @@
+.mode {
+  height: 34px;
+  width: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 50%;
+}
+.nightNav .mode {
+  border-color: #ffffff30;
+}
+.mode:hover {
+  color: var(--red);
+}
+.jump {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.5fr auto;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  border: 1px solid var(--stroke);
+  padding: 17px 20px;
+  border-radius: 18px;
+  position: relative;
+  z-index: 1;
+  margin-top: -28px;
+  box-shadow: 0 10px 30px #0a10200d;
+}
+.jump label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.jump label + label {
+  border-left: 1px solid var(--stroke);
+  padding-left: 20px;
+}
+.jump label svg {
+  color: var(--red);
+  flex-shrink: 0;
+}
+.jump label span {
+  min-width: 0;
+  flex: 1;
+}
+.jump select {
+  display: block;
+  cursor: pointer;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 100%;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 1px 0 0;
+  font-weight: 760;
+  color: var(--ink);
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.jump .primary {
+  min-height: 48px;
+}
+.jump + .shelf {
+  margin-top: 30px;
+}
+.marquee .stage {
+  padding-bottom: 64px;
+}
+.stage .previews {
+  bottom: 64px;
+}
+.panel,
+.batch,
+.split > *,
+.stack,
+.entry > * {
+  min-width: 0;
+}
+.cinemaHero {
+  position: relative;
+  padding: 32px 40px;
+  background:
+    radial-gradient(ellipse at 0% 110%, #493483 2%, transparent 62%),
+    linear-gradient(125deg, #292137, #141523);
+  color: white;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.cinemaHero .poster {
+  box-shadow: 0 12px 24px #0005;
+}
+.cinemaHero p {
+  color: #e2dee7;
+}
+.cinemaHero .score {
+  color: white;
+}
+.cinemaHero h1 {
+  font-size: clamp(30px, 4.2vw, 58px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.cinemaHero .row .btn,
+.cinemaHero .row .round,
+.cinemaHero .row .save:not(.on) {
+  border-color: #ffffff40;
+  color: white;
+  background: #ffffff0e;
+}
+.cinemaHero .row .btn:hover,
+.cinemaHero .row .round:hover {
+  background: #ffffff20;
+}
+.castLine {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--stroke);
+}
+.castLine > div {
+  display: flex;
+  overflow: auto;
+  gap: 26px;
+  padding: 2px 0;
+  scrollbar-width: thin;
+}
+.castLine article {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.castLine :is(i, img, span) {
+  display: grid;
+  place-items: center;
+  width: 63px;
+  height: 63px;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--red);
+  font-weight: 800;
+  object-fit: cover;
+  border: 1px solid var(--stroke);
+}
+.castLine i {
+  background: url(/cast.png);
+  background-size: 600% 600%;
+}
+.savedVenue {
+  position: relative;
+}
+.savedVenue a {
+  display: block;
+}
+.savedVenue .round {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.savedVenue .round[aria-pressed="true"] {
+  color: var(--red);
+}
+.ownerPortal {
+  margin: 5vh auto;
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--stroke);
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.operatorPhoto,
+.operatorForm {
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.operatorPhoto {
+  background:
+    linear-gradient(0deg, #12121d 0%, #14121eb0 50%, transparent),
+    url(/raakh.png) 68% 20% / cover;
+  color: white;
+  justify-content: end;
+}
+.operatorPhoto h1 {
+  font-size: 46px;
+  line-height: 1.04;
+  color: white;
+}
+.operatorPhoto p {
+  color: #eceafa;
+}
+.operatorForm form {
+  margin: 4px 0;
+}
+.layoutTools {
+  margin: 18px auto;
+  justify-content: center;
+  gap: 18px;
+}
+.layoutTools .btn {
+  font-size: 13px;
+  padding: 8px 14px;
+  min-height: 36px;
+}
+.editorrow .seat.editorAisle {
+  margin-right: 14px;
+}
+.vFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.vFields label {
+  min-width: 0;
+}
+.batch {
+  align-items: start;
+  margin: 0;
+  display: grid;
+}
+.batch label {
+  display: block;
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 680;
+}
+.batch select,
+.batch input {
+  margin: 6px 0 0;
+  width: 100%;
+  display: block;
+}
+.batchRows {
+  overflow: auto;
+  max-height: 410px;
+  margin: 14px auto;
+  scrollbar-width: thin;
+}
+.batchRows .entry {
+  font-size: 13px;
+  gap: 5px;
+  padding: 12px 0;
+}
+.batch p,
+.operatorForm > p,
+.checkDesk p {
+  margin-top: 8px;
+}
+.cameraBox {
+  position: relative;
+  overflow: hidden;
+  background: #070710;
+  border-radius: 12px;
+}
+.cameraBox video {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+}
+.cameraBox span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(40%, 220px);
+  aspect-ratio: 1;
+  border: 2px solid #9875ff;
+  box-shadow: 0 0 0 800px #0004;
+  border-radius: 15px;
+}
+.checkDesk input[hidden] {
+  display: none;
+}
+.gateFlag {
+  background: var(--wash);
+  color: var(--red);
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+}
+.gateFlag.ok {
+  background: #d7f7eb;
+  color: #0e6c4a;
+}
+.promos {
+  margin: 10px 0;
+  display: grid;
+  gap: 6px;
+}
+.promos button {
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 8px 10px;
+  border: 1px dashed currentColor;
+  justify-content: space-between;
+  gap: 5px;
+  text-align: right;
+  font-weight: 550;
+}
+.promos button[aria-pressed="true"] {
+  background: #0d7955;
+  color: white;
+}
+.jumpTotal {
+  display: none;
+}
+.placeholders {
+  padding-top: 22px;
+}
+.placeholders > div:first-child,
+.placeholders > b,
+.placeholders i {
+  display: block;
+  border-radius: 16px;
+  background: linear-gradient(
+      100deg,
+      var(--stroke) 35%,
+      #85859724 48%,
+      var(--stroke) 62%
+    )
+    100% 50%/250% 100%;
+  animation: glint 1.5s linear infinite;
+}
+.placeholders > div:first-child {
+  height: min(42vh, 480px);
+}
+.placeholders > b {
+  height: 28px;
+  width: 215px;
+  margin: 28px 0;
+}
+.placeholders > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+.placeholders i {
+  aspect-ratio: 2/3;
+}
+@keyframes glint {
+  to {
+    background-position: -70% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .placeholders * {
+    animation: none !important;
+  }
+}
+@media (min-width: 941px) and (max-width: 1280px) {
+  nav.row {
+    gap: 14px;
+  }
+  .links.row {
+    gap: 14px;
+    margin-left: 0;
+  }
+  .searchbtn {
+    max-width: 200px;
+  }
+  .searchbtn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 940px) {
+  .jump {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .jump label:nth-child(3) {
+    border: none;
+    padding: 0;
+  }
+  .operatorForm,
+  .operatorPhoto {
+    padding: 32px;
+  }
+}
+@media (max-width: 720px) {
+  .ownerPortal {
+    grid-template-columns: 1fr;
+    margin: 1vh 0;
+  }
+  .operatorPhoto,
+  .operatorForm {
+    padding: 24px;
+  }
+  .operatorPhoto h1 {
+    font-size: 32px;
+  }
+  .operatorPhoto {
+    min-height: 210px;
+  }
+  .editorrow .seat.editorAisle {
+    margin-right: 4px;
+  }
+  .placeholders > div:last-child {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .placeholders > div:first-child {
+    height: 390px;
+  }
+  .marquee .stage {
+    padding-bottom: 68px;
+  }
+  .stage .previews {
+    bottom: 30px;
+  }
+  .jump {
+    margin-top: -13px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    padding: 14px;
+    gap: 12px 10px;
+    border-radius: 15px;
+  }
+  .jump label {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .jump label + label {
+    padding-left: 10px;
+  }
+  .jump label:nth-child(3) {
+    padding-left: 0;
+  }
+  .jump label svg {
+    width: 15px;
+  }
+  .jump select {
+    font-size: 12px;
+  }
+  .jump .primary {
+    font-size: 12px;
+    min-height: 40px;
+    padding: 9px;
+    gap: 4px;
+  }
+  .jump + .shelf {
+    margin-top: 20px;
+  }
+  .filmhead.cinemaHero {
+    padding: 20px 16px;
+  }
+  .cinemaHero .row {
+    gap: 7px;
+  }
+  .cinemaHero .btn,
+  .cinemaHero .primary {
+    padding: 10px 12px;
+    min-height: 40px;
+  }
+  .castLine {
+    display: block;
+    padding: 18px 0;
+  }
+  .castLine > div {
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .castLine article {
+    display: grid;
+    justify-items: center;
+    width: 84px;
+    text-align: center;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .castLine :is(i, img, span) {
+    width: 70px;
+    height: 70px;
+  }
+  .mode {
+    width: 28px;
+    height: 28px;
+  }
+  nav.row {
+    gap: 7px;
+  }
+  nav .location {
+    max-width: 76px;
+    white-space: nowrap;
+  }
+  nav .brand {
+    font-size: 19px;
+  }
+  nav .signin {
+    padding: 7px 10px;
+  }
+  footer .between {
+    flex-wrap: wrap;
+  }
+  .jumpTotal {
+    display: flex;
+    justify-content: center;
+    color: white;
+    background: var(--red);
+    margin-top: 14px;
+    padding: 11px;
+    border-radius: 10px;
+    font-weight: 750;
+  }
+  #checkoutTotal {
+    scroll-margin-top: 16px;
+  }
+  .checkDesk .btn,
+  .checkDesk .primary {
+    padding: 10px 13px;
+  }
+}
+@media (max-width: 375px) {
+  .brand i {
+    display: none;
+  }
+  nav .brand {
+    font-size: 17px;
+  }
+  nav .location {
+    max-width: 59px;
+    font-size: 11px;
+  }
+  .mode {
+    border: none;
+    width: 23px;
+  }
+  nav.row {
+    gap: 5px;
+  }
+}
+@media print {
+  .mode,
+  .jumpTotal {
+    display: none;
+  }
+}
