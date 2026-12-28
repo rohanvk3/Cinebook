@@ -178,10 +178,10 @@
       white-space: nowrap;
     }
     footer .between {
-      gap: 14px;
-    }
-    footer .staffLinks {
-      gap: 18px;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      text-align: center;
     }
   }
   @media (max-width: 389px) {
@@ -284,9 +284,5 @@
     font-weight: 750;
     color: var(--accent);
     padding-block: 12px;
-  }
-  .staffLinks {
-    gap: 22px;
-    font-weight: 700;
   }
 }

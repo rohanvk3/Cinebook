@@ -3,6 +3,7 @@ import { catalogApi } from "@/services/catalog";
 import { detailLink } from "@/lib/links";
 import { useState } from "react";
 import MapLink from "./MapLink";
+import CinemaPhoto from "./CinemaPhoto";
 import Link from "next/link";
 import { Accessibility } from "lucide-react";
 import { date, day, time, unique, rupees, find } from "@/utils/format";
@@ -129,7 +130,11 @@ export default function Schedule({ movie, theatre }) {
                     className="row"
                     href={detailLink(movie ? "cinemas" : "movies", id)}
                   >
-                    {!movie && <Poster small movie={find(movies, id)} />}
+                    {movie ? (
+                      <CinemaPhoto id={id} thumbnail />
+                    ) : (
+                      <Poster small movie={find(movies, id)} />
+                    )}
                     <div>
                       <h3>{movie ? first.name : first.title}</h3>
                       <p>

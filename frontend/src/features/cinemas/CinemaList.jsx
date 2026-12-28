@@ -1,9 +1,8 @@
 "use client";
 import { catalogApi } from "@/services/catalog";
-import { detailLink } from "@/lib/links";
 import { useState } from "react";
-import Link from "next/link";
-import { Heart, Building2 } from "lucide-react";
+import CinemaCard from "./CinemaCard";
+import { Heart } from "lucide-react";
 import { Back } from "@/components/ui/Back";
 import { Search } from "@/components/ui/Search";
 import { State } from "@/components/ui/State";
@@ -48,45 +47,45 @@ export default function Cinemas() {
             const shows = req.data.filter((s) => s.theatre === t.id),
               films = unique(shows.map((s) => s.movie));
             return (
-              <article className="panel savedVenue" key={t.id}>
-                <button
-                  className="round"
-                  aria-label={"Favourite " + t.name}
-                  aria-pressed={fav.data?.includes(t.id) || false}
-                  disabled={busy || (!!me && !fav.data)}
-                  onClick={() =>
-                    me
-                      ? run(async () => {
-                          await catalogApi.setFavourite(
-                            t.id,
-                            !fav.data.includes(t.id),
-                          );
-                          fav.reload();
-                        })
-                      : login()
-                  }
-                >
-                  <Heart
-                    size={18}
-                    fill={fav.data?.includes(t.id) ? "currentColor" : "none"}
-                  />
-                </button>
-                <Link href={detailLink("cinemas", t.id)}>
-                  <div className="between">
-                    <Building2 className="red" />
-                  </div>
-                  <h3 className="mt-4">{t.name}</h3>
-                  <p>{t.address || city}</p>
-                  <div className="row my-5">
+              <CinemaCard
+                key={t.id}
+                venue={t}
+                action={
+                  <button
+                    className="round"
+                    aria-label={"Favourite " + t.name}
+                    aria-pressed={fav.data?.includes(t.id) || false}
+                    disabled={busy || (!!me && !fav.data)}
+                    onClick={() =>
+                      me
+                        ? run(async () => {
+                            await catalogApi.setFavourite(
+                              t.id,
+                              !fav.data.includes(t.id),
+                            );
+                            fav.reload();
+                          })
+                        : login()
+                    }
+                  >
+                    <Heart
+                      size={18}
+                      fill={fav.data?.includes(t.id) ? "currentColor" : "none"}
+                    />
+                  </button>
+                }
+              >
+                {films.length > 0 && (
+                  <div className="row venuePosters">
                     {films.slice(0, 5).map((id) => (
                       <Poster key={id} small movie={find(movies, id)} />
                     ))}
                   </div>
-                  <b>
-                    {films.length} films · {shows.length} shows
-                  </b>
-                </Link>
-              </article>
+                )}
+                <b>
+                  {films.length} films · {shows.length} shows
+                </b>
+              </CinemaCard>
             );
           })}
         </div>

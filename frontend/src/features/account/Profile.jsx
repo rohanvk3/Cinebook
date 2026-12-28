@@ -22,6 +22,7 @@ import { useApp } from "@/providers/AppContext";
 import { Back } from "@/components/ui/Back";
 import { Guard } from "@/components/common/Guard";
 import { Poster } from "@/components/common/Poster";
+import CinemaPhoto from "@/features/cinemas/CinemaPhoto";
 import { State } from "@/components/ui/State";
 import { Action } from "@/components/ui/Progress";
 import { useLoad } from "@/hooks/useLoad";
@@ -206,6 +207,7 @@ function Profile() {
                   href={detailLink("cinemas", v.id)}
                   key={v.id}
                 >
+                  <CinemaPhoto id={v.id} thumbnail />
                   <span>
                     {v.name}
                     <small>{v.city}</small>

@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   Ticket,
   ArrowUpRight,
-  Building2,
   Flame,
   Copy,
   BadgePercent,
@@ -19,6 +18,7 @@ import { Grid } from "@/components/common/Grid";
 import { Score } from "@/components/common/Score";
 import { Heading } from "@/components/ui/Heading";
 import { Poster } from "@/components/common/Poster";
+import CinemaCard from "@/features/cinemas/CinemaCard";
 import { Credits } from "@/components/common/Credits";
 import { useApp } from "@/providers/AppContext";
 import { runtime, unique } from "@/utils/format";
@@ -250,18 +250,7 @@ export default function Home() {
           <Heading title={"Cinemas in " + city} href="/cinemas" />
           <div className="venues">
             {cinemas.slice(0, 3).map((t) => (
-              <Link
-                key={t.id}
-                className="panel venue row"
-                href={detailLink("cinemas", t.id)}
-              >
-                <Building2 />
-                <div>
-                  <h3>{t.name}</h3>
-                  <p>{t.address || t.city}</p>
-                </div>
-                <ChevronRight className="ml-auto" />
-              </Link>
+              <CinemaCard key={t.id} venue={t} />
             ))}
           </div>
         </>

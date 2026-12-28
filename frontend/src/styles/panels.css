@@ -13,20 +13,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 17px;
 }
-.venues a:hover {
-  border-color: #b29cf7;
-}
-.venue > svg:first-child {
-  padding: 11px;
-  border-radius: 12px;
-  background: var(--wash);
-  color: var(--red);
-  width: 46px;
-  height: 46px;
-}
-.venue h3 {
-  font-size: 16px;
-}
 footer {
   background: #f4f4f7;
   color: #676879;

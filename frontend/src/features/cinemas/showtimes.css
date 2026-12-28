@@ -1,3 +1,86 @@
+.cinemaPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2;
+  object-fit: cover;
+  background-color: var(--wash);
+}
+.cinemaPhoto.thumbnail {
+  flex-shrink: 0;
+  width: 68px;
+  aspect-ratio: 1.2;
+  border-radius: 10px;
+}
+.hit .cinemaPhoto {
+  width: 45px;
+  aspect-ratio: 1;
+}
+.panel.venue {
+  position: relative;
+  padding: 0;
+}
+.venue:hover,
+.venue:focus-within {
+  border-color: var(--accent);
+}
+.venue a {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.venueInfo {
+  padding: 16px 18px;
+  overflow-wrap: anywhere;
+}
+.venueInfo h3,
+.venueHeader h1 {
+  margin-bottom: 4px;
+}
+.venueInfo b {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.venuePosters {
+  margin-top: 16px;
+  gap: 8px;
+}
+.venuePosters .mini {
+  width: min(45px, 16%);
+}
+.venue .round {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  box-shadow: 0 2px 8px #0002;
+}
+.venue .round[aria-pressed="true"] {
+  color: var(--red);
+}
+.venueHeader {
+  display: grid;
+  grid-template-columns: min(36%, 340px) 1fr;
+  align-items: center;
+  gap: 24px;
+  overflow-wrap: anywhere;
+}
+.venueHeader .cinemaPhoto {
+  border-radius: 16px;
+}
+@media (max-width: 680px) {
+  #shows .toolbar select {
+    flex-basis: auto;
+  }
+  .venueHeader {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
 .filmhead {
   display: flex;
   gap: 34px;

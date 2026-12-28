@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useApp } from "@/providers/AppContext";
 import { Search } from "@/components/ui/Search";
 import { Poster } from "@/components/common/Poster";
-import { Building2 } from "lucide-react";
+import CinemaPhoto from "@/features/cinemas/CinemaPhoto";
 import Link from "next/link";
 import { detailLink } from "@/lib/links";
 
@@ -29,7 +29,11 @@ export default function CatalogSearch() {
           key={(x.title ? "m" : "c") + x.id}
           onClick={() => open("")}
         >
-          {x.title ? <Poster movie={x} small /> : <Building2 />}
+          {x.title ? (
+            <Poster movie={x} small />
+          ) : (
+            <CinemaPhoto id={x.id} thumbnail />
+          )}
           {x.title || x.name}
           <small>{x.language || x.city}</small>
         </Link>

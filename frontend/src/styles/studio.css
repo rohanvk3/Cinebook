@@ -154,20 +154,6 @@
   background: url(/cast.png);
   background-size: 600% 600%;
 }
-.savedVenue {
-  position: relative;
-}
-.savedVenue a {
-  display: block;
-}
-.savedVenue .round {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-}
-.savedVenue .round[aria-pressed="true"] {
-  color: var(--red);
-}
 .ownerPortal {
   margin: 5vh auto;
   width: min(980px, 100%);
@@ -499,9 +485,6 @@
   }
   nav .signin {
     padding: 7px 10px;
-  }
-  footer .between {
-    flex-wrap: wrap;
   }
   .jumpTotal {
     display: flex;

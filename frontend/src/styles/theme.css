@@ -67,7 +67,7 @@
   [data-theme="dark"]
     :is(
       .citygrid button.selected,
-      .savedVenue .round[aria-pressed="true"],
+      .venue .round[aria-pressed="true"],
       .picker .btn,
       .timer,
       .chip,
