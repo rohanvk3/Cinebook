@@ -271,12 +271,6 @@
   .booking > svg {
     display: none;
   }
-  .stub {
-    gap: 15px;
-  }
-  .stub canvas {
-    max-width: 98px !important;
-  }
   .dialoginner {
     padding: 23px;
   }

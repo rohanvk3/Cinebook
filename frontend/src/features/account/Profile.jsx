@@ -1,4 +1,6 @@
 "use client";
+import Avatar from "./Avatar";
+import AvatarEditor from "./AvatarEditor";
 import styles from "./Profile.module.css";
 import { bookingApi } from "@/services/booking";
 import { catalogApi } from "@/services/catalog";
@@ -7,6 +9,7 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   BadgeCheck,
+  Camera,
   Bookmark,
   Building2,
   ChevronRight,
@@ -51,7 +54,8 @@ function Profile() {
     signout,
     busy,
   } = useApp();
-  const [editing, edit] = useState(false);
+  const [editor, edit] = useState(null);
+  const editing = editor === "name";
   const [confirm, ask] = useState(false);
   const bookings = useLoad(bookingApi.historyPath),
     favourites = useLoad(catalogApi.favouritesPath);
@@ -74,7 +78,7 @@ function Profile() {
     if (!value) return notify("Enter a display name.");
     run("saveName", async () => {
       user(await authApi.updateProfile(value));
-      edit(false);
+      edit(null);
       notify("Profile updated");
     });
   }
@@ -82,7 +86,9 @@ function Profile() {
     <div className={styles.profilePage}>
       <Back />
       <div className={styles.profileCover}>
-        <div className={styles.profileInitials}>{initials}</div>
+        <div className={styles.profileInitials}>
+          <Avatar value={me.avatar} initials={initials} />
+        </div>
         <div className={styles.profileIdentity}>
           <small>MY PROFILE</small>
           <h1>{name}</h1>
@@ -94,20 +100,34 @@ function Profile() {
             </span>
           )}
         </div>
-        <button
-          className="glass btn"
-          aria-expanded={editing}
-          onClick={() => edit(!editing)}
-        >
-          {editing ? <X size={16} /> : <PencilLine size={16} />}
-          {editing ? "Cancel" : "Edit profile"}
-        </button>
+        <div className={styles.profileActions}>
+          <button
+            disabled={busy}
+            className="glass btn"
+            aria-expanded={editing}
+            onClick={() => edit(editing ? null : "name")}
+          >
+            {editing ? <X size={16} /> : <PencilLine size={16} />}
+            {editing ? "Cancel" : "Edit profile"}
+          </button>
+          <button
+            disabled={busy}
+            className="glass btn"
+            aria-expanded={editor === "avatar"}
+            onClick={() => edit(editor === "avatar" ? null : "avatar")}
+          >
+            <Camera size={16} /> Change avatar
+          </button>
+        </div>
         <Ticket
           className={styles.profileStamp}
           aria-hidden="true"
           strokeWidth={1.2}
         />
       </div>
+      {editor === "avatar" && (
+        <AvatarEditor initials={initials} close={() => edit(null)} />
+      )}
       {editing && (
         <form className={"panel" + " " + styles.profileEdit} onSubmit={update}>
           <label>

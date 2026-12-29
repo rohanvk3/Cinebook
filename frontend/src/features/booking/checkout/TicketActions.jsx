@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { calendar } from "@/utils/reminder";
 import { pdfFile, receiptFile } from "./ticketFiles";
-import { Printer, FileDown } from "lucide-react";
+import styles from "./Ticket.module.css";
+import { Printer, FileDown, CalendarPlus, ReceiptText } from "lucide-react";
 import { useApp } from "@/providers/AppContext";
 import { bookingApi } from "@/services/booking";
 import TicketEmail from "./TicketEmail";
@@ -20,7 +21,7 @@ export default function TicketActions({ ticket, setTicket }) {
   }
 
   return (
-    <>
+    <div className={styles.controls}>
       <Action
         task="pdf"
         className="primary w-full"
@@ -30,33 +31,34 @@ export default function TicketActions({ ticket, setTicket }) {
         <FileDown size={17} />
         Download PDF ticket
       </Action>
-      <Action
-        className="btn w-full mt-3"
-        task="receipt"
-        progress="Preparing receipt…"
-        onClick={() => run("receipt", () => receiptFile(ticket.id))}
-      >
-        Download GST receipt
-      </Action>
-      {Date.parse(ticket.starts) > Date.now() && (
-        <button
-          className="btn w-full mt-3"
-          onClick={() => {
-            calendar(ticket);
-            notify(
-              "Import the .ics file into your calendar for a one-hour reminder.",
-            );
-          }}
+      <div className={styles.tools}>
+        <Action
+          className="btn"
+          task="receipt"
+          progress="Preparing receipt…"
+          onClick={() => run("receipt", () => receiptFile(ticket.id))}
         >
-          Add to calendar
+          <ReceiptText size={18} /> GST receipt
+        </Action>
+        {Date.parse(ticket.starts) > Date.now() && (
+          <button
+            className="btn"
+            onClick={() => {
+              calendar(ticket);
+              notify(
+                "Import the .ics file into your calendar for a one-hour reminder.",
+              );
+            }}
+          >
+            <CalendarPlus size={18} /> Add to calendar
+          </button>
+        )}
+        <button className="btn" onClick={() => window.print()}>
+          <Printer size={17} />
+          Print ticket
         </button>
-      )}
-      <button className="btn w-full mt-3" onClick={() => window.print()}>
-        <Printer size={17} />
-        Print ticket
-      </button>
-      <TicketEmail ticket={ticket} setTicket={setTicket} />
-      {ticket.payment_ref && <p>Test payment · {ticket.payment_ref}</p>}
+      </div>
+      {ticket.mail && <TicketEmail ticket={ticket} setTicket={setTicket} />}
       {ticket.can_cancel &&
         (showCancelPrompt ? (
           <div className="mt-4">
@@ -78,12 +80,12 @@ export default function TicketActions({ ticket, setTicket }) {
           </div>
         ) : (
           <button
-            className="link mt-5"
+            className={styles.cancel}
             onClick={() => setShowCancelPrompt(true)}
           >
             Cancel booking
           </button>
         ))}
-    </>
+    </div>
   );
 }

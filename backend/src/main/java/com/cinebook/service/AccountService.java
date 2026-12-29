@@ -4,10 +4,12 @@ import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.CONFLICT;
 import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 
+import com.cinebook.dto.AvatarUpdate;
 import com.cinebook.dto.LoginRequest;
 import com.cinebook.dto.ProfileUpdate;
 import com.cinebook.dto.RegistrationRequest;
 import com.cinebook.repository.AccountRepository;
+import com.cinebook.util.AvatarImage;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.security.Principal;
@@ -108,6 +110,11 @@ public class AccountService {
 
   public Map<String, Object> edit(Principal p, ProfileUpdate input) {
     repository.changeName(input.name().strip(), Integer.valueOf(p.getName()));
+    return me(p);
+  }
+
+  public Map<String, Object> changeAvatar(Principal p, AvatarUpdate input) {
+    repository.changeAvatar(AvatarImage.normalize(input.avatar()), Integer.parseInt(p.getName()));
     return me(p);
   }
 }

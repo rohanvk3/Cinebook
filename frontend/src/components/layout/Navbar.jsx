@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/providers/AppContext";
+import Avatar from "@/features/account/Avatar";
 import { Theme } from "@/components/ui/Theme";
 import Link from "next/link";
 import {
@@ -72,7 +73,12 @@ export default function Navbar() {
             aria-label="My profile"
             title="My profile"
           >
-            {me.name?.trim()?.[0]?.toUpperCase() || <UserRound size={17} />}
+            <Avatar
+              value={me.avatar}
+              initials={
+                me.name?.trim()?.[0]?.toUpperCase() || <UserRound size={17} />
+              }
+            />
           </Link>
         ) : (
           <button className="primary signin" onClick={login}>

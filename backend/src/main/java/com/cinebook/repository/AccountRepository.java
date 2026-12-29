@@ -42,12 +42,16 @@ public class AccountRepository {
 
   public Map<String, Object> profile(int user) {
     return db.queryForMap(
-        "select name,email,role,owner_theatre,verified_at is not null as verified from users where"
-            + " id=?",
+        "select name,email,role,owner_theatre,avatar,verified_at is not null as verified"
+            + " from users where id=?",
         user);
   }
 
   public int changeName(String name, int user) {
     return db.update("update users set name=? where id=?", name, user);
+  }
+
+  public void changeAvatar(String avatar, int user) {
+    db.update("update users set avatar=? where id=?", avatar, user);
   }
 }

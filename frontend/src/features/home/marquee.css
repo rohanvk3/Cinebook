@@ -247,11 +247,6 @@ body:has(.nightNav) {
 .coupon button:hover {
   background: #fff;
 }
-@media (min-width: 941px) {
-  .paging.short {
-    display: none;
-  }
-}
 @media (max-width: 940px) {
   .shelf .filmgrid {
     --n: 3;
@@ -365,9 +360,28 @@ body:has(.nightNav) {
     --n: 2.28;
     --gap: 12px;
   }
+  .shelfTools,
   .paging {
+    gap: 6px;
+  }
+  .shelfTop h2 {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+  .shelfTools a svg {
     display: none;
   }
+  .shelfTop {
+    column-gap: 8px;
+  }
+  .paging .round {
+    width: 34px;
+    height: 34px;
+  }
+  .previews .round {
+    height: 34px;
+    width: 34px;
+  }
+
   .shelf .card h3 {
     font-size: 15px;
   }
@@ -409,6 +423,31 @@ body:has(.nightNav) {
   }
   .coupon > svg {
     display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee .wallImage {
+    animation: slideIn 480ms ease-out;
+  }
+  .marquee[data-playing="true"] .preview[aria-pressed="true"] .poster::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: white;
+    transform-origin: left;
+    animation: elapsed var(--slide-time) linear;
+  }
+}
+@keyframes elapsed {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes slideIn {
+  from {
+    opacity: 0.35;
+    transform: translateX(4%);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -120,12 +120,6 @@
   border-radius: 8px;
   white-space: nowrap;
 }
-.stub {
-  border-top: 2px dashed var(--stroke);
-  padding-top: 24px;
-  margin-top: 24px;
-  gap: 25px;
-}
 .booking {
   margin-bottom: 14px;
   gap: 20px;

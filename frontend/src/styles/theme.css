@@ -153,9 +153,6 @@
   [data-theme="dark"] :is(.offer, .ticketMail) p {
     color: #bbcccf;
   }
-  [data-theme="dark"] .stub svg {
-    color: black;
-  }
 }
 @media screen and (max-width: 940px) {
   [data-theme="dark"] .links {
@@ -166,9 +163,6 @@
   }
 }
 @media screen {
-  [data-theme="dark"] .stub {
-    color: var(--ink);
-  }
   [data-theme="dark"] .picker .btn:hover:not(:disabled) {
     color: white;
     background: #4c3791;

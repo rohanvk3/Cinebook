@@ -4,6 +4,7 @@ import "@/styles";
 import AppProvider from "@/providers/AppProvider";
 import AppShell from "@/components/layout/AppShell";
 export const metadata = {
+  icons: { icon: "/cinebook.png", apple: "/cinebook.png" },
   title: "CineBook · Movie tickets",
   description: "Find movies, explore local cinemas and reserve your seats.",
 };

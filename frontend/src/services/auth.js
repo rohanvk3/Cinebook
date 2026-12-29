@@ -2,6 +2,7 @@ import { api, apiOrigin } from "@/lib/api";
 
 export const authApi = {
   profile: () => api("/me"),
+  updateAvatar: (avatar) => api("/me/avatar", "PUT", { avatar }),
   updateProfile: (name) => api("/me", "PUT", { name }),
   identity: () => api("/public/identity"),
   googleUrl: apiOrigin + "/oauth2/authorization/google",

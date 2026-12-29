@@ -12,6 +12,7 @@ export async function openCheckout(Razorpay, order, customer, seconds, signal) {
       gateway = new Razorpay({
         key: order.key,
         name: order.name,
+        image: new URL("/cinebook.png", window.location.origin).href,
         amount: order.amount,
         currency: order.currency,
         order_id: order.order_id,

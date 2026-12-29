@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { MailCheck, MailWarning } from "lucide-react";
 import { Action, Spinner } from "@/components/ui/Progress";
 import { useApp } from "@/providers/AppContext";
-import { emailFile } from "./ticketFiles";
 
 export default function TicketEmail({ ticket, setTicket }) {
   const { run } = useApp();
@@ -27,71 +26,50 @@ export default function TicketEmail({ ticket, setTicket }) {
     return () => clearInterval(timer);
   }, [ticket.mail_attempt_at, ticket.server_time]);
   return (
-    <>
-      <section className="ticketMail" aria-live="polite">
-        {ticket.mail ? (
+    <section className="ticketMail" aria-live="polite">
+      <div className={"row mailState" + (failed ? " failed" : "")}>
+        {queued ? (
+          <Spinner label="Sending ticket…" />
+        ) : sent ? (
           <>
-            <div className={"row mailState" + (failed ? " failed" : "")}>
-              {queued ? (
-                <Spinner label="Sending ticket…" />
-              ) : sent ? (
-                <>
-                  <MailCheck size={18} />
-                  Email accepted for delivery
-                </>
-              ) : failed ? (
-                <>
-                  <MailWarning size={18} />
-                  Email delivery failed
-                </>
-              ) : (
-                "Ticket email"
-              )}
-            </div>
-            <p className="break-all">{ticket.email_target}</p>
-            {failed && (
-              <p>
-                Your booking is confirmed. Download your ticket PDF or try
-                sending the email again later.
-              </p>
-            )}
-            {!queued && ticket.mail_attempts < 4 && (
-              <Action
-                task="sendTicket"
-                progress="Queueing email…"
-                className="link mt-3"
-                disabled={wait > 0}
-                onClick={() =>
-                  run("sendTicket", async () =>
-                    setTicket(await bookingApi.email(ticket.id)),
-                  )
-                }
-              >
-                {wait
-                  ? "Resend in " + wait + "s"
-                  : ticket.mail_attempts
-                    ? "Resend ticket"
-                    : "Email ticket"}
-              </Action>
-            )}
+            <MailCheck size={18} />
+            Email accepted for delivery
+          </>
+        ) : failed ? (
+          <>
+            <MailWarning size={18} />
+            Email delivery failed
           </>
         ) : (
-          <>
-            <b>Ticket saved in My bookings</b>
-            <p>
-              Email delivery is unavailable. Download the PDF above for entry.
-            </p>
-          </>
+          "Ticket email"
         )}
-      </section>
-      <Action
-        task="emailFile"
-        progress="Downloading…"
-        className="btn w-full mb-3"
-        onClick={() => run("emailFile", () => emailFile(ticket.id))}
-      >
-        Download email copy (.eml)
-      </Action>
-    </>
+      </div>
+      <p className="break-all">{ticket.email_target}</p>
+      {failed && (
+        <p>
+          Your booking is confirmed. Download your ticket PDF or try sending the
+          email again later.
+        </p>
+      )}
+      {!queued && ticket.mail_attempts < 4 && (
+        <Action
+          task="sendTicket"
+          progress="Queueing email…"
+          className="link mt-3"
+          disabled={wait > 0}
+          onClick={() =>
+            run("sendTicket", async () =>
+              setTicket(await bookingApi.email(ticket.id)),
+            )
+          }
+        >
+          {wait
+            ? "Resend in " + wait + "s"
+            : ticket.mail_attempts
+              ? "Resend ticket"
+              : "Email ticket"}
+        </Action>
+      )}
+    </section>
   );
 }

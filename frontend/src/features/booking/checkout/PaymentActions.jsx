@@ -72,12 +72,6 @@ export default function PaymentActions({
           Release & change seats
         </Action>
       )}
-      <p>
-        {ticket.gateway
-          ? "Test mode · No real money will be charged."
-          : "Demo checkout. No payment will be taken."}{" "}
-        You can cancel up to two hours before showtime.
-      </p>
     </>
   );
 }

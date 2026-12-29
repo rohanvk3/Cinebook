@@ -94,7 +94,7 @@ export function Bill({ ticket }) {
             <b>{rupees(ticket.items[x.id] * x.price)}</b>
           </div>
         ))}
-      <details className={styles.tax} open>
+      <details className={styles.tax} open={!ticket.confirmed}>
         <summary>
           GST included · {money(ticket.gst.cgst + ticket.gst.sgst)}
         </summary>

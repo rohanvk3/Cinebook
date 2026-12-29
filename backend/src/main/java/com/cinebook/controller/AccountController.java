@@ -1,5 +1,6 @@
 package com.cinebook.controller;
 
+import com.cinebook.dto.AvatarUpdate;
 import com.cinebook.dto.LoginRequest;
 import com.cinebook.dto.ProfileUpdate;
 import com.cinebook.dto.RegistrationRequest;
@@ -67,5 +68,10 @@ public class AccountController {
   @PutMapping("/me")
   public Map<String, Object> edit(Principal p, @RequestBody @Valid ProfileUpdate input) {
     return service.edit(p, input);
+  }
+
+  @PutMapping("/me/avatar")
+  public Map<String, Object> avatar(Principal p, @RequestBody @Valid AvatarUpdate input) {
+    return service.changeAvatar(p, input);
   }
 }
