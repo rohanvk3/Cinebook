@@ -1,12 +1,13 @@
 import { api } from "@/lib/api";
+import { authApi } from "./auth";
 
-export async function loadCatalog() {
+export async function loadCatalog(identityRequest = authApi.identity()) {
   const [movies, venues, google, otp, identity] = await Promise.all([
     api("/public/movies"),
     api("/public/theatres"),
     api("/public/google"),
     api("/public/otp/enabled"),
-    api("/public/identity"),
+    identityRequest,
   ]);
   return { movies, venues, google, otp, identity };
 }

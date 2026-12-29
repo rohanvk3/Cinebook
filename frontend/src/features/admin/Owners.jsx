@@ -73,8 +73,9 @@ export default function Owners() {
       <form className="panel" onSubmit={submit}>
         <h3>Assign a cinema</h3>
         <p>
-          Verify the registered account with the operator first. This grants
-          access to one cinema and ends existing sessions.
+          Ask the owner to sign in to CineBook once with their own email.
+          Assigning a cinema signs them out. They can then sign in again at
+          /owner to manage just that cinema.
         </p>
         <label>
           Registered email
@@ -82,7 +83,10 @@ export default function Owners() {
         </label>
         <label>
           Cinema
-          <select name="theatre" required>
+          <select name="theatre" defaultValue="" required>
+            <option value="" disabled>
+              Choose a cinema
+            </option>
             {venues.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name} · {t.city}

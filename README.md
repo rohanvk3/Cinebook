@@ -25,6 +25,8 @@ Run [deploy/windows/Start-CineBook.cmd](deploy/windows/Start-CineBook.cmd) and e
 
 Open [localhost:3000](http://localhost:3000). By default, local sign-in codes are saved in `%USERPROFILE%\.cinebook\otp`. For local staff access, use `admin@cine.test` or `owner@cine.test` with the demo password `Cinema@123`.
 
+On a hosted instance, use separate verified accounts for staff. After [granting the first administrator access](deploy/vps/README.md#4-grant-the-first-administrator-access), sign in at `/admin`. Have the owner sign in once with their own email. Under **Owners**, assign that address to one cinema. The owner then signs in again at `/owner` using Google or an email code. A role change ends existing sessions for that account.
+
 ## Project structure
 
 | Folder | Contents |

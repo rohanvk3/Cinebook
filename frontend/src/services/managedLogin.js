@@ -1,7 +1,10 @@
 import { authApi } from "@/services/auth";
 
 let instance;
+let signingOut;
 export async function provider(url) {
+  // Do not start another provider session while the previous one is closing.
+  await signingOut;
   if (!instance) {
     const { createAuthClient } = await import("@neon/auth");
     instance ??= createAuthClient(url);
@@ -26,16 +29,19 @@ export async function startGoogle(url) {
     throw Error("Google sign-in could not start. Try an email code.");
 }
 
-export async function finishGoogle() {
+export async function finishGoogle(identityRequest) {
   const page = new URL(location.href);
   const state = page.searchParams.get("cine_login");
-  if (!state) return false;
   const pending = sessionStorage.getItem("cineLogin");
   sessionStorage.removeItem("cineLogin");
   try {
-    if (pending !== state || page.searchParams.has("error"))
+    if (!state || pending !== state || page.searchParams.has("error"))
       throw Error("Google sign-in was cancelled. Try again.");
-    const { url } = await authApi.identity();
+    // Load the SDK while Spring returns the trusted provider configuration.
+    const [{ url }] = await Promise.all([
+      identityRequest,
+      import("@neon/auth"),
+    ]);
     if (!url) throw Error("Sign-in is not configured.");
     await exchange(await provider(url));
     return true;
@@ -47,11 +53,13 @@ export async function finishGoogle() {
       "error_description",
     ])
       page.searchParams.delete(key);
-    history.replaceState(
-      history.state,
-      "",
-      page.pathname + page.search + page.hash,
-    );
+    if (new URL(location.href).searchParams.has("cine_login")) {
+      history.replaceState(
+        history.state,
+        "",
+        page.pathname + page.search + page.hash,
+      );
+    }
   }
 }
 
@@ -77,5 +85,5 @@ export async function exchange(auth) {
   const result = await authApi.exchange(data.session.id, assertion);
   sessionStorage.setItem("jwt", result.token);
   // CineBook owns the rotating session from here. The provider proof is single-use.
-  await auth.signOut().catch(() => {});
+  signingOut = auth.signOut().catch(() => {});
 }

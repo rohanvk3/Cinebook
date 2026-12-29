@@ -14,7 +14,12 @@ import org.springframework.web.server.ResponseStatusException;
 
 public final class AvatarImage {
   private static final Set<String> PRESETS =
-      Set.of("popcorn", "film", "planet", "ghost", "headphones", "camera");
+      Set.of(
+          "popcorn", "film", "planet", "ghost", "headphones", "camera",
+          "spider-man", "batman", "iron-man", "krrish", "baahubali", "pushpa",
+          "hermione", "wonder-woman", "jack-sparrow",
+          "sherlock", "dracula", "king-kong", "alice", "cheshire-cat", "mad-hatter",
+          "hanuman", "robin-hood", "cleopatra");
   private static final String PREFIX = "data:image/jpeg;base64,";
   private static final int SIDE = 192;
 

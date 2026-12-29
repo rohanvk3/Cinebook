@@ -1,5 +1,7 @@
 # CineBook credits
 
+The avatar picker uses original AI-generated illustrations of classic characters and movie-inspired objects. Names and character rights belong to their respective owners.
+
 The demo uses a snapshot of Indian theatrical releases dated 28 December 2026. Venues, screenings, seat inventories and prices are illustrative. CineBook is independent of the studios and ticketing companies. Ratings for these releases come from CineBook reviews.
 
 Film credits, India release dates, runtimes, certificates and links to trailers and artwork were checked against the following District listings. Posters, banners and portraits load from external hosts and belong to their respective rights holders. No movie files or trailer videos are stored in this repository. The old generated poster sheets are retained for historic demo tickets.

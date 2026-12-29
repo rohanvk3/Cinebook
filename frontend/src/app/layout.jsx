@@ -14,8 +14,13 @@ export default function Layout({ children }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('cine-theme')==='light'?'light':'dark'}catch{}",
+            __html: `
+              const root = document.documentElement;
+              if (new URLSearchParams(location.search).has('cine_login') || location.hash.startsWith('#session=')) {
+                root.dataset.signingIn = 'true';
+              }
+              try { root.dataset.theme = localStorage.getItem('cine-theme') === 'light' ? 'light' : 'dark' } catch {}
+            `,
           }}
         />
       </head>

@@ -72,7 +72,8 @@ export async function request(path, method = "GET", body) {
       (latest === token || (sid && sessionId(latest) === sid))
     ) {
       sessionStorage.removeItem("jwt");
-      location.replace("/");
+      const staff = ["/admin", "/owner"].includes(location.pathname);
+      location.replace(staff ? location.pathname : "/");
     }
   }
   return res;

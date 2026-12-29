@@ -18,10 +18,10 @@ export function useSession({ run, notify, login }) {
     user(profile);
     save(watchlist);
   }
-  async function restore() {
+  async function restore(identityRequest) {
     if (new URLSearchParams(location.search).has("cine_login")) {
       try {
-        await finishGoogle();
+        await finishGoogle(identityRequest);
       } catch (error) {
         notify(error.message || "Sign-in failed. Please try again.");
       }
@@ -50,13 +50,13 @@ export function useSession({ run, notify, login }) {
       notify(exists ? "Removed from saved movies" : "Saved to your watchlist");
     });
   }
-  function signout(everywhere = false) {
+  function signout(everywhere = false, stayOnPage = false) {
     run("signout", async () => {
       await authApi.logout(everywhere);
       sessionStorage.removeItem("jwt");
       save([]);
       user(null);
-      router.push("/");
+      if (!stayOnPage) router.push("/");
     });
   }
   return { me, user, saved, toggle, identify, restore, signout };

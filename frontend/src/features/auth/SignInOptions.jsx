@@ -7,10 +7,11 @@ import { useApp } from "@/providers/AppContext";
 export default function SignInOptions() {
   const { open, modal, catalog, busy, run, identify } = useApp();
   const path = usePathname();
-  if (modal === "login" && catalog?.identity?.url)
+  if (["login", "staffCode"].includes(modal) && catalog?.identity?.url)
     return (
       <ManagedLogin
         url={catalog.identity.url}
+        staffCode={modal === "staffCode"}
         {...{ open, busy, run, identify }}
       />
     );

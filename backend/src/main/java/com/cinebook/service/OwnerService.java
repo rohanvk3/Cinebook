@@ -27,7 +27,7 @@ public class OwnerService {
     if (changed == 0)
       throw new ResponseStatusException(
           CONFLICT,
-          "Choose an existing cinema and a registered customer outside the demo accounts.");
+          "Choose a cinema and a verified customer. Ask the owner to sign in once before assigning access.");
   }
 
   public void revoke(int id) {

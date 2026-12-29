@@ -4,7 +4,7 @@ import { Upload, X } from "lucide-react";
 import { Action } from "@/components/ui/Progress";
 import { useApp } from "@/providers/AppContext";
 import { authApi } from "@/services/auth";
-import Avatar, { presets } from "./Avatar";
+import Avatar, { collections, presets } from "./Avatar";
 import s from "./Avatar.module.css";
 
 async function cropPhoto(file) {
@@ -43,6 +43,13 @@ async function cropPhoto(file) {
 export default function AvatarEditor({ initials, close }) {
   const { me, user, run, busy, notify } = useApp();
   const [draft, setDraft] = useState(me.avatar || "");
+  const [group, setGroup] = useState(
+    () =>
+      Object.keys(collections).find((key) =>
+        collections[key].some((p) => p.id === me.avatar),
+      ) || "Characters",
+  );
+  const selected = presets.find((p) => p.id === draft);
   const file = useRef(null);
   const current = me.avatar || "";
   function save() {
@@ -54,8 +61,18 @@ export default function AvatarEditor({ initials, close }) {
   }
   return (
     <section className={"panel " + s.panel} aria-label="Choose your avatar">
-      <div className="between">
-        <h2>Choose your avatar</h2>
+      <div className={s.heading}>
+        <div className="row">
+          <div className={s.preview} aria-label="Avatar preview">
+            <Avatar value={draft} initials={initials} />
+          </div>
+          <div>
+            <h2>Choose your avatar</h2>
+            <p aria-live="polite">
+              {selected?.label || (draft ? "Your photo" : "Your initials")}
+            </p>
+          </div>
+        </div>
         <button
           className="round"
           aria-label="Close avatar editor"
@@ -65,23 +82,32 @@ export default function AvatarEditor({ initials, close }) {
           <X size={17} />
         </button>
       </div>
-      <div className={s.choices}>
-        <div className={s.preview} aria-label="Avatar preview">
-          <Avatar value={draft} initials={initials} />
-        </div>
-        <div className={s.presets}>
-          {presets.map(({ id, label }) => (
-            <button
-              key={id}
-              disabled={busy}
-              aria-label={label}
-              aria-pressed={draft === id}
-              onClick={() => setDraft(id)}
-            >
+      <div className={s.groups} role="group" aria-label="Avatar collection">
+        {Object.keys(collections).map((key) => (
+          <button
+            key={key}
+            aria-pressed={group === key}
+            onClick={() => setGroup(key)}
+          >
+            {key}
+          </button>
+        ))}
+      </div>
+      <div className={s.presets} role="group" aria-label={group}>
+        {collections[group].map(({ id, label }) => (
+          <button
+            key={id}
+            disabled={busy}
+            aria-label={label}
+            aria-pressed={draft === id}
+            onClick={() => setDraft(id)}
+          >
+            <span className={s.portrait}>
               <Avatar value={id} />
-            </button>
-          ))}
-        </div>
+            </span>
+            {label}
+          </button>
+        ))}
       </div>
       <input
         hidden

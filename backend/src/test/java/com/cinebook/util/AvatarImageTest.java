@@ -24,6 +24,19 @@ class AvatarImageTest {
   }
 
   @Test
+  void acceptsMovieCharactersByIdOnly() {
+    for (String id : new String[] {
+      "spider-man", "batman", "iron-man", "krrish", "baahubali", "pushpa",
+      "hermione", "wonder-woman", "jack-sparrow",
+      "sherlock", "dracula", "king-kong", "alice", "cheshire-cat", "mad-hatter",
+      "hanuman", "robin-hood", "cleopatra"
+    }) {
+      assertEquals(id, AvatarImage.normalize(id));
+    }
+    assertThrows(ResponseStatusException.class, () -> AvatarImage.normalize("batman.webp"));
+  }
+
+  @Test
   void acceptsOnlySmallSquareJpegsAndReencodesThem() throws IOException {
     var jpeg = photo(192);
     var normalized = AvatarImage.normalize(jpeg);

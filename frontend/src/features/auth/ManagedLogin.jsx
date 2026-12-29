@@ -4,7 +4,14 @@ import { Mail } from "lucide-react";
 import { Action } from "@/components/ui/Progress";
 import { provider, startGoogle, exchange } from "@/services/managedLogin";
 
-export default function ManagedLogin({ url, run, identify, open, busy }) {
+export default function ManagedLogin({
+  url,
+  run,
+  identify,
+  open,
+  busy,
+  staffCode,
+}) {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [wait, setWait] = useState(0);
@@ -59,8 +66,14 @@ export default function ManagedLogin({ url, run, identify, open, busy }) {
       <div className="loginMark">
         <Mail size={22} />
       </div>
-      <h2>{sent ? "Check your inbox" : "Sign in to CineBook"}</h2>
-      {!sent && (
+      <h2>
+        {sent
+          ? "Check your inbox"
+          : staffCode
+            ? "Staff email sign in"
+            : "Sign in to CineBook"}
+      </h2>
+      {!sent && !staffCode && (
         <>
           <p className="sub mt-2 mb-5">
             New here? Your first sign-in creates your account.

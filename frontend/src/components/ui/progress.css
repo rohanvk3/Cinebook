@@ -1,3 +1,31 @@
+.loginReturn {
+  display: none;
+}
+/* Apply before hydration, including during a slow OAuth callback. */
+html[data-signing-in] .loginReturn ~ :is(header, main, footer) {
+  display: none;
+}
+html[data-signing-in] .loginReturn {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: radial-gradient(ellipse at center, #8455f31a, transparent 62%);
+}
+.loginReturn img {
+  border-radius: 18px;
+  box-shadow: 0 10px 32px #7544dc38;
+}
+.loginReturn strong {
+  font-size: 28px;
+  letter-spacing: -1.4px;
+}
+.loginReturn .pending {
+  color: var(--accent);
+  font-weight: 700;
+}
 .pending,
 .pageLoading,
 .reel,

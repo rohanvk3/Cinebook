@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useApp } from "@/providers/AppContext";
 import Avatar from "@/features/account/Avatar";
 import { Theme } from "@/components/ui/Theme";
+import { Spinner } from "@/components/ui/Progress";
 import Link from "next/link";
 import {
   Search as Lens,
@@ -18,7 +19,7 @@ import {
 
 export default function Navbar() {
   const path = usePathname();
-  const { city, me, open, login } = useApp();
+  const { city, me, open, login, signingIn } = useApp();
   const links = [
     ["/movies", "Movies", Clapperboard],
     ["/cinemas", "Cinemas", Building2],
@@ -66,7 +67,11 @@ export default function Navbar() {
           <ChevronDown size={14} />
         </button>
         <Theme />
-        {me ? (
+        {signingIn ? (
+          <span className="avatar" aria-label="Signing you in">
+            <Spinner label={<span className="sr-only">Signing you in…</span>} />
+          </span>
+        ) : me ? (
           <Link
             href="/account"
             className="avatar"

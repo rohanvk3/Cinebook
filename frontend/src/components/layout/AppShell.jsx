@@ -8,11 +8,20 @@ import CityPicker from "./CityPicker";
 import CatalogSearch from "./CatalogSearch";
 import SignInOptions from "@/features/auth/SignInOptions";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { Spinner } from "@/components/ui/Progress";
+import { PageLoading, Spinner } from "@/components/ui/Progress";
 import { State } from "@/components/ui/State";
 
 export default function AppShell({ children }) {
-  const { modal, open, operation, toast, notify, catalog, problem } = useApp();
+  const {
+    modal,
+    open,
+    operation,
+    toast,
+    notify,
+    catalog,
+    problem,
+    waitingForProfile,
+  } = useApp();
   const dialog = useRef(null);
   useEffect(() => {
     if (modal) dialog.current?.showModal();
@@ -31,9 +40,18 @@ export default function AppShell({ children }) {
   );
   return (
     <>
+      {!catalog && !problem && (
+        <div className="loginReturn" role="status">
+          <img src="/cinebook.png" alt="" width="64" height="64" />
+          <strong>CineBook</strong>
+          <Spinner label="Signing you in…" />
+        </div>
+      )}
       <Navbar />{" "}
       <main className="wrap">
-        {catalog ? (
+        {catalog && waitingForProfile ? (
+          <PageLoading label="Signing you in…" />
+        ) : catalog ? (
           children
         ) : !problem ? (
           <Skeleton />

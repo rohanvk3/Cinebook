@@ -23,7 +23,8 @@ public class OwnerRepository {
     return db.update(
         """
         update users set role='OWNER',owner_theatre=?,token_version=token_version+1
-        where email=? and role='CUSTOMER' and email not like '%@cine.test' and exists (select from theatres where id=?)
+        where email=? and role='CUSTOMER' and verified_at is not null
+          and email not like '%@cine.test' and exists (select from theatres where id=?)
         """,
         theatre, email, theatre);
   }
